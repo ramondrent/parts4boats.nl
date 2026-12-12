@@ -57,7 +57,7 @@
     "roots/wordpress": "^7.0",
     "roots/wp-config": "1.0.0",
     "wp-theme/twentytwentyfive": "^1.0",
-    "wp-plugin/woocommerce": "^10.4",
+    "wp-plugin/woocommerce": "^11.3",
     "wp-plugin/mollie-payments-for-woocommerce": "^8.1",
     "wp-plugin/woocommerce-gateway-stripe": "^11.3",
     "wp-plugin/classic-editor": "^1.6",
