@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: S4T Umami Analytics
- * Description: Umami tracking + session replay (analytics.shop4trac.com) with WooCommerce event wiring, frontend only, excludes staff.
+ * Description: Umami tracking (analytics.shop4trac.com) with WooCommerce event wiring, frontend only, excludes staff.
  */
 
 const S4T_UMAMI_HOST       = 'https://analytics.shop4trac.com';
@@ -16,8 +16,7 @@ add_action('wp_head', function () {
         return;
     }
     printf(
-        '<script defer src="%1$s/script.js" data-website-id="%2$s"></script>' . "\n" .
-        '<script defer src="%1$s/recorder.js" data-website-id="%2$s"></script>' . "\n",
+        '<script defer src="%1$s/script.js" data-website-id="%2$s"></script>' . "\n",
         S4T_UMAMI_HOST,
         S4T_UMAMI_WEBSITE_ID
     );
