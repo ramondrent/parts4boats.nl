@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "637e5d99c7534809e9453d08a726ba33",
+    "content-hash": "c2ff783255ad47ccc2cc290c903aefd3",
     "packages": [
         {
             "name": "brick/math",
@@ -8338,15 +8338,15 @@
         },
         {
             "name": "wp-plugin/code-snippets",
-            "version": "3.10.2",
+            "version": "4.2.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/code-snippets/",
-                "reference": "tags/3.10.2"
+                "reference": "tags/4.2.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/code-snippets.3.10.2.zip"
+                "url": "https://downloads.wordpress.org/plugin/code-snippets.4.2.0.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -8365,20 +8365,20 @@
                 "issues": "https://wordpress.org/support/plugin/code-snippets",
                 "source": "https://plugins.svn.wordpress.org/code-snippets"
             },
-            "time": "2026-09-29T13:03:58+00:00",
-            "published-time": "2026-09-29T13:03:58+00:00"
+            "time": "2026-12-07T14:30:36+00:00",
+            "published-time": "2026-12-07T14:30:36+00:00"
         },
         {
             "name": "wp-plugin/duracelltomi-google-tag-manager",
-            "version": "1.22.5",
+            "version": "2.1.2",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/duracelltomi-google-tag-manager/",
-                "reference": "tags/1.22.5"
+                "reference": "tags/2.1.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/duracelltomi-google-tag-manager.1.22.5.zip"
+                "url": "https://downloads.wordpress.org/plugin/duracelltomi-google-tag-manager.2.1.2.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -8397,8 +8397,8 @@
                 "issues": "https://wordpress.org/support/plugin/duracelltomi-google-tag-manager",
                 "source": "https://plugins.svn.wordpress.org/duracelltomi-google-tag-manager"
             },
-            "time": "2026-09-29T13:03:58+00:00",
-            "published-time": "2026-09-29T13:03:58+00:00"
+            "time": "2026-12-07T10:55:29+00:00",
+            "published-time": "2026-12-07T10:55:29+00:00"
         },
         {
             "name": "wp-plugin/facebook-for-woocommerce",
@@ -8466,15 +8466,15 @@
         },
         {
             "name": "wp-plugin/redis-cache",
-            "version": "2.8.0",
+            "version": "3.1.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/redis-cache/",
-                "reference": "tags/2.8.0"
+                "reference": "tags/3.1.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/redis-cache.2.8.0.zip"
+                "url": "https://downloads.wordpress.org/plugin/redis-cache.3.1.1.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -8493,8 +8493,8 @@
                 "issues": "https://wordpress.org/support/plugin/redis-cache",
                 "source": "https://plugins.svn.wordpress.org/redis-cache"
             },
-            "time": "2026-09-29T13:03:58+00:00",
-            "published-time": "2026-09-29T13:03:58+00:00"
+            "time": "2026-12-09T18:10:35+00:00",
+            "published-time": "2026-12-09T18:10:35+00:00"
         },
         {
             "name": "wp-plugin/sendcloud-connected-shipping",
@@ -8593,15 +8593,15 @@
         },
         {
             "name": "wp-plugin/woocommerce-gateway-stripe",
-            "version": "10.9.1",
+            "version": "11.3.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/woocommerce-gateway-stripe/",
-                "reference": "tags/10.9.1"
+                "reference": "tags/11.3.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/woocommerce-gateway-stripe.10.9.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/woocommerce-gateway-stripe.11.3.0.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -8620,20 +8620,20 @@
                 "issues": "https://wordpress.org/support/plugin/woocommerce-gateway-stripe",
                 "source": "https://plugins.svn.wordpress.org/woocommerce-gateway-stripe"
             },
-            "time": "2026-09-29T13:03:58+00:00",
-            "published-time": "2026-09-29T13:03:58+00:00"
+            "time": "2026-12-09T15:40:35+00:00",
+            "published-time": "2026-12-09T15:40:35+00:00"
         },
         {
             "name": "wp-plugin/woocommerce-pdf-invoices-packing-slips",
-            "version": "5.16.6",
+            "version": "6.0.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/woocommerce-pdf-invoices-packing-slips/",
-                "reference": "tags/5.16.6"
+                "reference": "tags/6.0.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/woocommerce-pdf-invoices-packing-slips.5.16.6.zip"
+                "url": "https://downloads.wordpress.org/plugin/woocommerce-pdf-invoices-packing-slips.6.0.1.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -8652,8 +8652,8 @@
                 "issues": "https://wordpress.org/support/plugin/woocommerce-pdf-invoices-packing-slips",
                 "source": "https://plugins.svn.wordpress.org/woocommerce-pdf-invoices-packing-slips"
             },
-            "time": "2026-10-22T11:57:07+00:00",
-            "published-time": "2026-10-22T11:57:07+00:00"
+            "time": "2026-11-25T12:12:46+00:00",
+            "published-time": "2026-11-25T12:12:46+00:00"
         },
         {
             "name": "wp-theme/twentytwentyfive",
