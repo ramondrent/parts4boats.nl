@@ -57,3 +57,45 @@ add_action('parse_query', static function (WP_Query $query): void {
         return str_replace($defaultHome, $languageHome, $url);
     });
 }, 0);
+
+/**
+ * Serve a domain-localized robots.txt per Polylang domain and block crawl traps
+ * (internal search queries and ?add-to-cart= links).
+ */
+add_filter('robots_txt', static function (string $output, $public): string {
+    if ((string) $public === '0' || $public === false) {
+        return $output;
+    }
+
+    $home = home_url('/');
+
+    if (function_exists('PLL')) {
+        $linksModel = PLL()->links_model ?? null;
+        $slug = function_exists('pll_current_language') ? pll_current_language('slug') : '';
+
+        if ((! is_string($slug) || $slug === '') && is_object($linksModel) && is_callable([$linksModel, 'get_language_from_url'])) {
+            $slug = $linksModel->get_language_from_url();
+        }
+
+        if (is_string($slug) && $slug !== '' && isset(PLL()->model)) {
+            $language = PLL()->model->get_language($slug);
+            if ($language instanceof PLL_Language) {
+                $home = (string) $language->get_home_url();
+            }
+        }
+    }
+
+    $sitemapUrl = trailingslashit($home) . 'sitemap_index.xml';
+
+    return implode("\n", [
+        'User-agent: *',
+        'Disallow: /wp/wp-admin/',
+        'Allow: /wp/wp-admin/admin-ajax.php',
+        'Disallow: /*add-to-cart=*',
+        'Disallow: /*?s=*',
+        'Disallow: /*&s=*',
+        '',
+        'Sitemap: ' . $sitemapUrl,
+        '',
+    ]);
+}, 999, 2);
