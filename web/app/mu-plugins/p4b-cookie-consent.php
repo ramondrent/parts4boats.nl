@@ -2,8 +2,8 @@
 
 /**
  * Plugin Name: P4B Cookie Consent & Consent Mode v2
- * Description: Lightweight GDPR/ePrivacy cookie consent banner in all 7 storefront languages. Integrates Google Consent Mode v2 (before GTM4WP), Facebook for WooCommerce native signal hold/release (blocking pre-consent _fbp cookies & CAPI), and Intercom Messenger gating.
- * Version:     1.0.0
+ * Description: Lightweight GDPR/ePrivacy cookie consent banner in all 7 storefront languages. Integrates Google Consent Mode v2 (before GTM4WP) and Facebook for WooCommerce native signal hold/release (blocking pre-consent _fbp cookies & CAPI).
+ * Version:     1.1.0
  */
 
 declare(strict_types=1);
@@ -39,7 +39,7 @@ final class P4B_Cookie_Consent
     /**
      * Parse the current visitor's consent cookie if valid.
      *
-     * @return array{v: int, analytics: bool, marketing: bool, preferences: bool}|null
+     * @return array{v: int, analytics: bool, marketing: bool}|null
      */
     public static function current_state(): ?array
     {
@@ -62,7 +62,6 @@ final class P4B_Cookie_Consent
             'v' => self::COOKIE_VERSION,
             'analytics' => ! empty($decoded['analytics']),
             'marketing' => ! empty($decoded['marketing']),
-            'preferences' => ! empty($decoded['preferences']),
         ];
     }
 
@@ -123,8 +122,7 @@ final class P4B_Cookie_Consent
       return {
         v: COOKIE_VERSION,
         analytics: Boolean(parsed.analytics),
-        marketing: Boolean(parsed.marketing),
-        preferences: Boolean(parsed.preferences)
+        marketing: Boolean(parsed.marketing)
       };
     } catch (e) {
       return null;
@@ -155,14 +153,13 @@ final class P4B_Cookie_Consent
   function toGoogleConsent(state) {
     var analytics = state && state.analytics ? 'granted' : 'denied';
     var marketing = state && state.marketing ? 'granted' : 'denied';
-    var preferences = state && state.preferences ? 'granted' : 'denied';
     return {
       ad_storage: marketing,
       ad_user_data: marketing,
       ad_personalization: marketing,
       analytics_storage: analytics,
       functionality_storage: 'granted',
-      personalization_storage: preferences,
+      personalization_storage: marketing,
       security_storage: 'granted'
     };
   }
@@ -199,8 +196,7 @@ final class P4B_Cookie_Consent
     var normalized = {
       v: COOKIE_VERSION,
       analytics: Boolean(nextState && nextState.analytics),
-      marketing: Boolean(nextState && nextState.marketing),
-      preferences: Boolean(nextState && nextState.preferences)
+      marketing: Boolean(nextState && nextState.marketing)
     };
 
     if (persist) {
@@ -295,13 +291,6 @@ final class P4B_Cookie_Consent
     </label>
     <label class="p4b-cc-row">
       <div>
-        <strong><?php echo esc_html($copy['cat_preferences']); ?></strong>
-        <span><?php echo esc_html($copy['cat_preferences_desc']); ?></span>
-      </div>
-      <input type="checkbox" id="p4b-cc-opt-preferences">
-    </label>
-    <label class="p4b-cc-row">
-      <div>
         <strong><?php echo esc_html($copy['cat_analytics']); ?></strong>
         <span><?php echo esc_html($copy['cat_analytics_desc']); ?></span>
       </div>
@@ -340,7 +329,6 @@ final class P4B_Cookie_Consent
   var btnReject = document.getElementById('p4b-cc-reject');
   var btnSave = document.getElementById('p4b-cc-save');
   var btnCustomize = document.getElementById('p4b-cc-customize');
-  var optPref = document.getElementById('p4b-cc-opt-preferences');
   var optAna = document.getElementById('p4b-cc-opt-analytics');
   var optMkt = document.getElementById('p4b-cc-opt-marketing');
 
@@ -348,7 +336,6 @@ final class P4B_Cookie_Consent
 
   function syncCheckboxes() {
     var st = api.getState();
-    optPref.checked = Boolean(st && st.preferences);
     optAna.checked = Boolean(st && st.analytics);
     optMkt.checked = Boolean(st && st.marketing);
   }
@@ -374,12 +361,12 @@ final class P4B_Cookie_Consent
   }
 
   btnAccept.addEventListener('click', function () {
-    api.set({ analytics: true, marketing: true, preferences: true });
+    api.set({ analytics: true, marketing: true });
     hideBanner();
   });
 
   btnReject.addEventListener('click', function () {
-    api.set({ analytics: false, marketing: false, preferences: false });
+    api.set({ analytics: false, marketing: false });
     hideBanner();
   });
 
@@ -391,7 +378,6 @@ final class P4B_Cookie_Consent
 
   btnSave.addEventListener('click', function () {
     api.set({
-      preferences: optPref.checked,
       analytics: optAna.checked,
       marketing: optMkt.checked
     });
@@ -445,7 +431,7 @@ final class P4B_Cookie_Consent
         $map = [
             'nl' => [
                 'title' => 'Cookievoorkeuren',
-                'body' => 'Wij gebruiken noodzakelijke cookies voor de webshop en — met uw toestemming — cookies voor statistieken, live chat en relevante advertenties.',
+                'body' => 'Wij gebruiken noodzakelijke cookies voor de webshop en — met uw toestemming — cookies voor statistieken en relevante advertenties.',
                 'privacy' => 'Privacybeleid',
                 'accept' => 'Alles accepteren',
                 'reject' => 'Alleen noodzakelijk',
@@ -453,9 +439,7 @@ final class P4B_Cookie_Consent
                 'save' => 'Voorkeuren opslaan',
                 'reopen' => 'Cookie-instellingen',
                 'cat_necessary' => 'Noodzakelijk',
-                'cat_necessary_desc' => 'Vereist voor winkelwagen, afrekenen en taalinstellingen.',
-                'cat_preferences' => 'Live chat & voorkeuren',
-                'cat_preferences_desc' => 'Maakt klantenservice via Intercom live chat mogelijk.',
+                'cat_necessary_desc' => 'Vereist voor winkelwagen, afrekenen, live chat en taalinstellingen.',
                 'cat_analytics' => 'Statistieken',
                 'cat_analytics_desc' => 'Helpt ons de webshop te verbeteren (Google Analytics).',
                 'cat_marketing' => 'Marketing',
@@ -463,7 +447,7 @@ final class P4B_Cookie_Consent
             ],
             'en' => [
                 'title' => 'Cookie preferences',
-                'body' => 'We use essential cookies to run our store and — with your consent — cookies for analytics, live chat, and relevant ads.',
+                'body' => 'We use essential cookies to run our store and — with your consent — cookies for analytics and relevant ads.',
                 'privacy' => 'Privacy policy',
                 'accept' => 'Accept all',
                 'reject' => 'Essential only',
@@ -471,9 +455,7 @@ final class P4B_Cookie_Consent
                 'save' => 'Save preferences',
                 'reopen' => 'Cookie settings',
                 'cat_necessary' => 'Essential',
-                'cat_necessary_desc' => 'Required for shopping cart, checkout, and language preferences.',
-                'cat_preferences' => 'Live chat & preferences',
-                'cat_preferences_desc' => 'Enables customer support via Intercom live chat.',
+                'cat_necessary_desc' => 'Required for shopping cart, checkout, live chat, and language preferences.',
                 'cat_analytics' => 'Analytics',
                 'cat_analytics_desc' => 'Helps us understand and improve the store (Google Analytics).',
                 'cat_marketing' => 'Marketing',
@@ -481,7 +463,7 @@ final class P4B_Cookie_Consent
             ],
             'de' => [
                 'title' => 'Cookie-Einstellungen',
-                'body' => 'Wir verwenden notwendige Cookies für den Shop sowie — mit Ihrer Einwilligung — Cookies für Statistiken, Live-Chat und relevante Werbung.',
+                'body' => 'Wir verwenden notwendige Cookies für den Shop sowie — mit Ihrer Einwilligung — Cookies für Statistiken und relevante Werbung.',
                 'privacy' => 'Datenschutz',
                 'accept' => 'Alle akzeptieren',
                 'reject' => 'Nur notwendige',
@@ -489,9 +471,7 @@ final class P4B_Cookie_Consent
                 'save' => 'Auswahl speichern',
                 'reopen' => 'Cookie-Einstellungen',
                 'cat_necessary' => 'Notwendig',
-                'cat_necessary_desc' => 'Erforderlich für Warenkorb, Kasse und Spracheinstellungen.',
-                'cat_preferences' => 'Live-Chat & Präferenzen',
-                'cat_preferences_desc' => 'Ermöglicht den Kundenservice über den Intercom Live-Chat.',
+                'cat_necessary_desc' => 'Erforderlich für Warenkorb, Kasse, Live-Chat und Spracheinstellungen.',
                 'cat_analytics' => 'Statistik',
                 'cat_analytics_desc' => 'Hilft uns, den Shop zu verbessern (Google Analytics).',
                 'cat_marketing' => 'Marketing',
@@ -499,7 +479,7 @@ final class P4B_Cookie_Consent
             ],
             'fr' => [
                 'title' => 'Préférences de cookies',
-                'body' => 'Nous utilisons des cookies essentiels au fonctionnement de la boutique et — avec votre accord — des cookies pour les statistiques, le chat en direct et la publicité.',
+                'body' => 'Nous utilisons des cookies essentiels au fonctionnement de la boutique et — avec votre accord — des cookies pour les statistiques et la publicité.',
                 'privacy' => 'Confidentialité',
                 'accept' => 'Tout accepter',
                 'reject' => 'Essentiels uniquement',
@@ -507,9 +487,7 @@ final class P4B_Cookie_Consent
                 'save' => 'Enregistrer',
                 'reopen' => 'Cookies',
                 'cat_necessary' => 'Essentiels',
-                'cat_necessary_desc' => 'Indispensables pour le panier, la commande et la langue.',
-                'cat_preferences' => 'Chat en direct & préférences',
-                'cat_preferences_desc' => 'Active le support client via le chat en direct Intercom.',
+                'cat_necessary_desc' => 'Indispensables pour le panier, la commande, le chat en direct et la langue.',
                 'cat_analytics' => 'Statistiques',
                 'cat_analytics_desc' => 'Nous aide à améliorer la boutique (Google Analytics).',
                 'cat_marketing' => 'Marketing',
@@ -517,7 +495,7 @@ final class P4B_Cookie_Consent
             ],
             'es' => [
                 'title' => 'Preferencias de cookies',
-                'body' => 'Utilizamos cookies esenciales para el funcionamiento de la tienda y — con su consentimiento — cookies de análisis, chat en vivo y publicidad.',
+                'body' => 'Utilizamos cookies esenciales para el funcionamiento de la tienda y — con su consentimiento — cookies de análisis y publicidad.',
                 'privacy' => 'Privacidad',
                 'accept' => 'Aceptar todas',
                 'reject' => 'Solo esenciales',
@@ -525,9 +503,7 @@ final class P4B_Cookie_Consent
                 'save' => 'Guardar preferencias',
                 'reopen' => 'Cookies',
                 'cat_necessary' => 'Esenciales',
-                'cat_necessary_desc' => 'Necesarias para el carrito, el pago y el idioma.',
-                'cat_preferences' => 'Chat en vivo y preferencias',
-                'cat_preferences_desc' => 'Permite la atención al cliente mediante el chat de Intercom.',
+                'cat_necessary_desc' => 'Necesarias para el carrito, el pago, el chat en vivo y el idioma.',
                 'cat_analytics' => 'Análisis',
                 'cat_analytics_desc' => 'Nos ayuda a mejorar la tienda (Google Analytics).',
                 'cat_marketing' => 'Marketing',
@@ -535,7 +511,7 @@ final class P4B_Cookie_Consent
             ],
             'it' => [
                 'title' => 'Preferenze sui cookie',
-                'body' => 'Utilizziamo cookie essenziali per il negozio e — con il tuo consenso — cookie per statistiche, live chat e annunci pertinenti.',
+                'body' => 'Utilizziamo cookie essenziali per il negozio e — con il tuo consenso — cookie per statistiche e annunci pertinenti.',
                 'privacy' => 'Privacy',
                 'accept' => 'Accetta tutto',
                 'reject' => 'Solo essenziali',
@@ -543,9 +519,7 @@ final class P4B_Cookie_Consent
                 'save' => 'Salva preferenze',
                 'reopen' => 'Cookie',
                 'cat_necessary' => 'Essenziali',
-                'cat_necessary_desc' => 'Necessari per carrello, checkout e impostazioni della lingua.',
-                'cat_preferences' => 'Live chat e preferenze',
-                'cat_preferences_desc' => 'Abilita l’assistenza clienti tramite la live chat Intercom.',
+                'cat_necessary_desc' => 'Necessari per carrello, checkout, live chat e impostazioni della lingua.',
                 'cat_analytics' => 'Statistiche',
                 'cat_analytics_desc' => 'Ci aiuta a migliorare il negozio (Google Analytics).',
                 'cat_marketing' => 'Marketing',
@@ -553,7 +527,7 @@ final class P4B_Cookie_Consent
             ],
             'pl' => [
                 'title' => 'Ustawienia plików cookie',
-                'body' => 'Używamy niezbędnych plików cookie do działania sklepu oraz — za Twoją zgodą — plików cookie do statystyk, czatu na żywo i reklam.',
+                'body' => 'Używamy niezbędnych plików cookie do działania sklepu oraz — za Twoją zgodą — plików cookie do statystyk i reklam.',
                 'privacy' => 'Polityka prywatności',
                 'accept' => 'Akceptuj wszystkie',
                 'reject' => 'Tylko niezbędne',
@@ -561,9 +535,7 @@ final class P4B_Cookie_Consent
                 'save' => 'Zapisz ustawienia',
                 'reopen' => 'Pliki cookie',
                 'cat_necessary' => 'Niezbędne',
-                'cat_necessary_desc' => 'Wymagane do działania koszyka, płatności i wyboru języka.',
-                'cat_preferences' => 'Czat na żywo i preferencje',
-                'cat_preferences_desc' => 'Umożliwia kontakt z obsługą przez czat Intercom.',
+                'cat_necessary_desc' => 'Wymagane do działania koszyka, płatności, czatu na żywo i wyboru języka.',
                 'cat_analytics' => 'Statystyki',
                 'cat_analytics_desc' => 'Pomaga nam ulepszać sklep (Google Analytics).',
                 'cat_marketing' => 'Marketing',
