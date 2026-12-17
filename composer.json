@@ -72,7 +72,8 @@
     "wp-plugin/redis-cache": "^3.1",
     "wp-plugin/duracelltomi-google-tag-manager": "^2.1",
     "wp-plugin/code-snippets": "^4.2",
-    "wp-plugin/facebook-for-woocommerce": "^3.7"
+    "wp-plugin/facebook-for-woocommerce": "^3.7",
+    "wp-plugin/metorik-helper": "^2.0"
   },
   "require-dev": {
     "laravel/pint": "^1.18"
