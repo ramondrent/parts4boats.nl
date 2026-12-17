@@ -5396,16 +5396,16 @@
         },
         {
             "name": "shop4trac/theme",
-            "version": "v1.0.93",
+            "version": "v1.0.94",
             "source": {
                 "type": "git",
                 "url": "git@github.com:ramondrent/shop4trac-theme.git",
-                "reference": "97a08e0c984027a316fd6934aa9106a92326269a"
+                "reference": "4d0762586b078473e2f8dad48322c65fd15b25c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ramondrent/shop4trac-theme/zipball/97a08e0c984027a316fd6934aa9106a92326269a",
-                "reference": "97a08e0c984027a316fd6934aa9106a92326269a",
+                "url": "https://api.github.com/repos/ramondrent/shop4trac-theme/zipball/4d0762586b078473e2f8dad48322c65fd15b25c0",
+                "reference": "4d0762586b078473e2f8dad48322c65fd15b25c0",
                 "shasum": ""
             },
             "require": {
@@ -5471,9 +5471,9 @@
             "support": {
                 "issues": "https://github.com/roots/sage/issues",
                 "forum": "https://discourse.roots.io/",
-                "source": "https://github.com/ramondrent/shop4trac-theme/tree/v1.0.93"
+                "source": "https://github.com/ramondrent/shop4trac-theme/tree/v1.0.94"
             },
-            "time": "2026-12-06T16:11:55+00:00"
+            "time": "2026-12-17T16:57:39+00:00"
         },
         {
             "name": "symfony/clock",
