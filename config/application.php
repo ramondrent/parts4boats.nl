@@ -146,8 +146,6 @@ Config::define('WP_REDIS_READ_TIMEOUT', 1);
 // Safety net so stale keys expire even without eviction pressure
 Config::define('WP_REDIS_MAXTTL', 86400);
 Config::define('WP_REDIS_IGBINARY', true);
-// Never break the site if Redis is down
-Config::define('WP_REDIS_GRACEFUL', true);
 
 /**
  * Debugging Settings
